@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+@theme {
+  --color-primary-50: #f7f5fb;
+  --color-primary-100: #ede8f5;
+  --color-primary-200: #dcd2eb;
+  --color-primary-300: #c3b1dc;
+  --color-primary-400: #a68cc9;
+  --color-primary-500: #8b6bb5;
+  --color-primary-600: #74549c;
+  --color-primary-700: #5f4480;
+  --color-primary-800: #4f3968;
+  --color-primary-900: #423055;
+
+  --color-secondary-50: #f5f6f8;
+  --color-secondary-100: #e9ebf0;
+  --color-secondary-200: #d1d6e0;
+  --color-secondary-300: #aab3c6;
+  --color-secondary-400: #7c88a4;
+  --color-secondary-500: #5c6788;
+  --color-secondary-600: #48516d;
+  --color-secondary-700: #3b4259;
+  --color-secondary-800: #33394b;
+  --color-secondary-900: #2c3140;
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-body);
+    color: #292524;
+    background: linear-gradient(135deg, #f7f5fb, #ede8f5, #f5f6f8);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: #1c1917;
+  }
+  ::selection {
+    background-color: #dcd2eb;
+    color: #1c1917;
+  }
+  @keyframes dropIn {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-drop-in {
+    animation: dropIn 0.6s ease-out forwards;
+  }
+  @keyframes revealUp {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    will-change: opacity, transform;
+  }
+  .reveal-visible {
+    animation: revealUp 0.7s ease-out forwards;
+    will-change: opacity, transform;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 hover:shadow-xl hover:shadow-primary-500/40 text-white font-medium px-7 py-3 rounded-full shadow-lg shadow-primary-500/30 hover:-translate-y-0.5 active:translate-y-0 active:shadow-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-primary-300;
+  }
+  .btn-secondary {
+    @apply bg-gradient-to-r from-secondary-500 to-secondary-600 hover:shadow-xl hover:shadow-secondary-500/40 text-white font-medium px-7 py-3 rounded-full shadow-lg shadow-secondary-500/30 hover:-translate-y-0.5 active:translate-y-0 active:shadow-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-secondary-300;
+  }
+  .btn-outline {
+    @apply border-2 border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white font-medium px-7 py-3 rounded-full transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-neutral-300;
+  }
+  .btn-glass {
+    @apply bg-white/60 backdrop-blur-md border border-white/40 text-neutral-800 hover:bg-white/80 font-medium px-7 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-white/50;
+  }
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+}
